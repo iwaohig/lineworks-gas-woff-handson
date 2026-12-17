@@ -1,0 +1,126 @@
+:root {
+  --green: #00c85f;
+  --green-dark: #00a34d;
+  --navy: #202936;
+  --bg: #f0f4f8;
+  --line: #d9e0e8;
+  --muted: #5b6776;
+  --warn: #9a4a00;
+  --warn-bg: #fff4e5;
+  --info-bg: #e9f8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--navy);
+  font: 15px/1.8 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Meiryo", sans-serif;
+}
+header.top {
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 20px;
+}
+header.top .title { font-weight: 700; font-size: 16px; }
+header.top nav { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
+header.top nav a { color: #b8c2cf; text-decoration: none; }
+header.top nav a.on { color: #fff; border-bottom: 2px solid var(--green); }
+main { max-width: 860px; margin: 0 auto; padding: 24px 20px 64px; }
+h1 { font-size: 24px; margin: 8px 0 4px; }
+.lead { color: var(--muted); margin: 0 0 24px; }
+h2 {
+  font-size: 19px;
+  margin: 40px 0 12px;
+  padding-left: 10px;
+  border-left: 5px solid var(--green);
+}
+h3 { font-size: 16px; margin: 24px 0 8px; }
+a { color: #0068b7; }
+code {
+  background: var(--bg);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font: 13px/1.5 Consolas, "Courier New", monospace;
+}
+ol.steps { padding-left: 1.6em; }
+ol.steps > li { margin: 6px 0; }
+.ui { font-weight: 700; }
+.ui::before { content: "「"; font-weight: 400; }
+.ui::after { content: "」"; font-weight: 400; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--bg); white-space: nowrap; }
+.box {
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.box.info { background: var(--info-bg); border-left: 4px solid var(--green); }
+.box.warn { background: var(--warn-bg); border-left: 4px solid #f5a623; color: var(--warn); }
+.box p { margin: 4px 0; }
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.flow span {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+.flow b { color: var(--green-dark); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.card h3 { margin-top: 0; }
+.card p { margin: 4px 0; font-size: 14px; }
+.next { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+/* コードの表示 */
+.code { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0 16px; overflow: hidden; }
+.code .bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.code .bar .name { font-weight: 700; font-family: Consolas, monospace; }
+.code .bar .sp { flex: 1; }
+.code .bar button, .builder button {
+  border: 0;
+  border-radius: 6px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.code .bar button.done { background: var(--navy); }
+.code details summary { cursor: pointer; padding: 4px 10px; font-size: 13px; color: var(--muted); }
+.code pre {
+  margin: 0;
+  padding: 10px 12px;
+  max-height: 360px;
+  overflow: auto;
+  font: 12.5px/1.5 Consolas, "Courier New", monospace;
+  background: #fafbfc;
+}
+
+/* Endpoint URL を作る欄 */
+.builder { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
+.builder label { display: block; font-size: 13px; color: var(--muted); margin-top: 8px; }
+.builder input, .builder textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 13px Consolas, monospace;
+}
+.builder .row { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+.builder .err { color: #c8352b; font-size: 13px; }

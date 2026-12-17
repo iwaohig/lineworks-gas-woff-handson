@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>事前の準備 | LINE WORKS × Google Apps Script / WOFF ハンズオン</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top">
+  <div class="title">LINE WORKS × Google Apps Script / WOFF ハンズオン</div>
+  <nav>
+    <a href="./">はじめに</a>
+    <a href="prepare.html" class="on">事前の準備</a>
+    <a href="teichi.html">1. 水揚げ速報を Bot で知らせる</a>
+    <a href="alcohol.html">2. ミニアプリでアルコールチェック</a>
+  </nav>
+</header>
+<main>
+<h1>事前の準備</h1>
+<p class="lead">LINE WORKS の管理者が行います (20〜30 分ほど)。ここで登録した値を、1 本目と 2 本目の「接続の設定」に入れます。
+当日に講師と一緒に行うこともできます。</p>
+
+<div class="box info">
+  <p>準備するのは次の 4 つです。</p>
+  <p>① Client App (API を使うための入り口) ② Bot (知らせる役) ③ 管理者画面での Bot の追加 ④ WOFF (ミニアプリ)</p>
+</div>
+
+<h2>① Client App を作る</h2>
+<ol class="steps">
+  <li><a href="https://dev.worksmobile.com/jp/">Developer Console</a> に管理者のアカウントでログインします</li>
+  <li><span class="ui">API 2.0</span> を開き、<span class="ui">アプリの新規追加</span> を押します</li>
+  <li>アプリケーション名 (例: <code>ハンズオン</code>) を入れて保存します</li>
+  <li><span class="ui">OAuth Scopes</span> の <span class="ui">管理</span> から、次の 3 つを選んで保存します
+    <table>
+      <tr><th>Scope</th><th>使うところ</th></tr>
+      <tr><td><code>bot</code></td><td>Bot からメッセージを送る (1 本目・2 本目)</td></tr>
+      <tr><td><code>user.read</code></td><td>ミニアプリで回答した人がだれかを確かめる (2 本目)</td></tr>
+      <tr><td><code>openid</code></td><td>ミニアプリのログイン (2 本目)</td></tr>
+    </table>
+  </li>
+  <li>画面に出る <span class="ui">Client ID</span> と <span class="ui">Client Secret</span> を控えます</li>
+  <li><span class="ui">Service Account</span> の <span class="ui">追加</span> を押して発行し、表示されたアカウント (<code>xxxxx.serviceaccount@…</code>) を控えます</li>
+  <li><span class="ui">Private Key</span> の <span class="ui">発行/再発行</span> を押し、ダウンロードされた <code>private_…key</code> ファイルを保管します</li>
+</ol>
+<div class="box warn"><p>Client Secret と Private Key は秘密の値です。トークやメールに貼らないでください。</p></div>
+
+<h2>② Bot を登録する</h2>
+<ol class="steps">
+  <li>Developer Console の <span class="ui">Bot</span> を開き、<span class="ui">登録</span> を押します</li>
+  <li>Bot 名 (例: <code>お知らせ Bot</code>)、説明、プロフィール画像を入れます</li>
+  <li><span class="ui">Callback URL</span> は Off のままで構いません (今回は Bot から送るだけで、受け取りはしません)</li>
+  <li><span class="ui">Bot ポリシー</span> は、1:1 のトークで使えるようにしておきます</li>
+  <li><span class="ui">管理者</span> に自分を選び、保存します</li>
+  <li>Bot の一覧に出る <span class="ui">Bot ID</span> (数字) を控えます</li>
+</ol>
+
+<h2>③ 管理者画面で Bot を追加する</h2>
+<p>Developer Console で登録しただけでは、会社のメンバーに Bot は届きません。管理者画面で会社に追加します。</p>
+<ol class="steps">
+  <li><a href="https://admin.worksmobile.com/">管理者画面</a> の <span class="ui">サービス</span> → <span class="ui">Bot</span> を開きます</li>
+  <li><span class="ui">Bot 追加</span> から ② の Bot を選んで追加します</li>
+  <li>追加した Bot の詳細で <span class="ui">修正</span> を押し、<span class="ui">公開設定</span> の利用範囲を <b>受講する方だけ</b> にして保存します</li>
+</ol>
+<div class="box info"><p>利用範囲を全社にすると、試しているあいだの通知が全員に見える Bot になります。試すうちは受講する方だけにして、本番で使うときに広げてください。</p></div>
+
+<h2>④ WOFF (ミニアプリ) を登録する</h2>
+<p>2 本目で使います。Endpoint URL は当日 2 本目の手順で書き換えるので、ここでは仮の URL で構いません。WOFF ID は書き換えても変わりません。</p>
+<ol class="steps">
+  <li>Developer Console の <span class="ui">WOFF</span> を開き、<span class="ui">登録</span> を押します</li>
+  <li>① の Client App を選びます</li>
+  <li>WOFF アプリ名 (例: <code>アルコールチェック</code>) を入れます</li>
+  <li><span class="ui">Size</span> は <code>Full</code> を選びます</li>
+  <li><span class="ui">Endpoint URL</span> に仮の URL として次を入れます<br>
+    <code>https://iwaohig.github.io/lineworks-gas-woff-handson/woff/alcohol/</code></li>
+  <li>保存し、表示された <span class="ui">WOFF ID</span> を控えます</li>
+</ol>
+
+<h2>控える値の一覧</h2>
+<table>
+  <tr><th>値</th><th>どこで</th><th>入れる先</th><th>秘密</th></tr>
+  <tr><td>Client ID</td><td>① Client App</td><td>1 本目・2 本目の「接続の設定」</td><td></td></tr>
+  <tr><td>Client Secret</td><td>① Client App</td><td>同上</td><td>秘密</td></tr>
+  <tr><td>Service Account</td><td>① Client App</td><td>同上</td><td></td></tr>
+  <tr><td>Private Key (ファイルの中身)</td><td>① Client App</td><td>同上</td><td>秘密</td></tr>
+  <tr><td>Bot ID</td><td>② Bot</td><td>同上</td><td></td></tr>
+  <tr><td>通知を受け取る人のログイン ID</td><td>自分のログイン ID (<code>名前@会社のドメイン</code> の形)</td><td>同上</td><td></td></tr>
+  <tr><td>WOFF ID</td><td>④ WOFF</td><td>2 本目の「接続の設定」と Endpoint URL</td><td></td></tr>
+</table>
+
+<h2>終わったあと</h2>
+<p>試しただけで使わない場合は、管理者画面で Bot を削除し、Developer Console で Client App・Bot・WOFF を削除してください。
+本番でも使う場合は、Bot の利用範囲を使う人に広げます。</p>
+
+<div class="next"><a href="./">← はじめに</a> ／ <a href="teichi.html">次へ: 1. 水揚げ速報を Bot で知らせる →</a></div>
+</main>
+</body></html>

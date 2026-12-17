@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2. ミニアプリでアルコールチェック | LINE WORKS × Google Apps Script / WOFF ハンズオン</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top">
+  <div class="title">LINE WORKS × Google Apps Script / WOFF ハンズオン</div>
+  <nav>
+    <a href="./">はじめに</a>
+    <a href="prepare.html">事前の準備</a>
+    <a href="teichi.html">1. 水揚げ速報を Bot で知らせる</a>
+    <a href="alcohol.html" class="on">2. ミニアプリでアルコールチェック</a>
+  </nav>
+</header>
+<main>
+<h1>2. ミニアプリでアルコールチェック</h1>
+<p class="lead">LINE WORKS の中で開く入力画面 (WOFF) から回答し、記録をスプレッドシートに 1 行ずつ貯めます。
+まだ回答していない人にだけ、Bot で「まだです」と知らせます。</p>
+
+<h2>しくみ</h2>
+<div class="flow">
+  <span>回答する人<br><small>スマホ / PC</small></span><b>→</b>
+  <span>ミニアプリ (WOFF)<br><small>入力画面</small></span><b>→ 回答 + 本人の印</b>
+  <span>Apps Script<br><small>本人を確かめる</small></span><b>→</b>
+  <span>スプレッドシート<br><small>シート「記録」</small></span>
+</div>
+<div class="flow">
+  <span>Apps Script<br><small>名簿と記録を照らす</small></span><b>→ まだの人にだけ</b>
+  <span>Bot<br><small>「まだです」+ 開くボタン</small></span>
+</div>
+<ul>
+  <li>名前は入れなくて構いません。LINE WORKS のログインで、だれの回答かが分かります</li>
+  <li>入力画面は、こちらで用意したウェブページ (GitHub Pages) を使います。裏側 (記録と知らせ) は、各自のスプレッドシートと Apps Script で動かします</li>
+  <li>名簿の「本日休み」に印を付けた人には知らせません</li>
+</ul>
+
+<h2>ステップ 1: スプレッドシートを作り、コードを貼る</h2>
+<ol class="steps">
+  <li><a href="https://sheets.new" target="_blank" rel="noopener">新しいスプレッドシート</a> を作り、名前を <code>アルコールチェック</code> などにします</li>
+  <li><span class="ui">拡張機能</span> → <span class="ui">Apps Script</span> を開きます</li>
+  <li><code>コード.gs</code> の中身を消して <b>Code.gs</b> を貼り、<code>LineWorks</code> と <code>Setup</code> のファイルを足して、それぞれ貼ります</li>
+  <li>保存します</li>
+</ol>
+<div class="code" data-src="gas/alcohol-check/Code.gs"></div>
+<div class="code" data-src="gas/alcohol-check/LineWorks.gs"></div>
+<div class="code" data-src="gas/alcohol-check/Setup.gs"></div>
+<div class="box info"><p>LineWorks.gs は 1 本目と同じものです。1 本目とは別のスプレッドシートに作ります (Drive API は要りません)。</p></div>
+
+<h2>ステップ 2: 接続の設定を入れる</h2>
+<ol class="steps">
+  <li>スプレッドシートを再読み込みし、<span class="ui">LINE WORKS</span> → <span class="ui">接続の設定</span> を押します (初めてのときは許可。手順は <a href="teichi.html#h-auth">1 本目</a> と同じです)</li>
+  <li>1 本目と同じ Client ID・Client Secret・Service Account・Private Key・Bot ID を入れます</li>
+  <li><span class="ui">「検知あり」を受け取る人のログイン ID</span> に、安全運転管理者など、知らせを受ける人を入れます (今日は自分)</li>
+  <li><span class="ui">WOFF ID</span> に、事前の準備の ④ で控えた WOFF ID を入れて保存します</li>
+</ol>
+
+<h2>ステップ 3: ウェブアプリとして公開する</h2>
+<p>入力画面から回答を受け取れるように、Apps Script をウェブアプリにします。</p>
+<ol class="steps">
+  <li>Apps Script の右上の <span class="ui">デプロイ</span> → <span class="ui">新しいデプロイ</span> を押します</li>
+  <li><span class="ui">種類の選択</span> の歯車 → <span class="ui">ウェブアプリ</span> を選びます</li>
+  <li><span class="ui">次のユーザーとして実行</span> は <b>自分</b>、<span class="ui">アクセスできるユーザー</span> は <b>全員</b> にします</li>
+  <li><span class="ui">デプロイ</span> を押し、許可を求められたら進めます</li>
+  <li>表示された <span class="ui">ウェブアプリ</span> の URL (<code>https://script.google.com/macros/s/…/exec</code>) をコピーします</li>
+</ol>
+<div class="box warn">
+  <p>「全員」にするのは、入力画面から呼べるようにするためです。URL を知っていればだれでも送れてしまうので、
+  見本の <code>doPost</code> は、送られてきた本人の印 (アクセストークン) を LINE WORKS に問い合わせ、確かめられた人の回答だけを記録します。この確かめは省かないでください。</p>
+</div>
+
+<h2>ステップ 4: WOFF の Endpoint URL を書き換える</h2>
+<p>入力画面のページに、自分の WOFF ID とウェブアプリの URL を渡します。下に入れると、Developer Console に貼る URL ができます。</p>
+<div class="builder">
+  <label for="b-woff">WOFF ID</label>
+  <input id="b-woff" autocomplete="off" spellcheck="false" placeholder="例: AbCdEfGhIjKlMnOpQrStUv">
+  <label for="b-api">ウェブアプリの URL (…/exec)</label>
+  <input id="b-api" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+  <label for="b-out">Endpoint URL (これを貼ります)</label>
+  <textarea id="b-out" rows="3" readonly></textarea>
+  <div class="row"><button type="button" id="b-copy">コピー</button><span class="err" id="b-err"></span></div>
+</div>
+<p>入れた値はこのページの中で組み立てるだけで、どこにも送りません。</p>
+<ol class="steps">
+  <li><a href="https://dev.worksmobile.com/jp/">Developer Console</a> の <span class="ui">WOFF</span> で、事前の準備で登録したアプリを開きます</li>
+  <li><span class="ui">Endpoint URL</span> を、上でできた URL に書き換えて保存します</li>
+</ol>
+
+<h2>ステップ 5: 名簿を作り、Bot から開いて回答する</h2>
+<ol class="steps">
+  <li>スプレッドシートの <span class="ui">LINE WORKS</span> → <span class="ui">未回答の人に知らせる</span> を一度押します。シート <span class="ui">名簿</span> と <span class="ui">記録</span> ができます (このときはまだ 0 人)</li>
+  <li><span class="ui">名簿</span> の 2 行目に、自分のログイン ID と名前を入れます</li>
+  <li>もう一度 <span class="ui">未回答の人に知らせる</span> を押します</li>
+  <li>スマートフォンに Bot から「今日のアルコールチェック (運転前) がまだです。」が届きます。<span class="ui">アルコールチェックを開く</span> を押します</li>
+  <li>ミニアプリが開き、自分の名前が入っています。区分・検知・確認してくれた人を選んで <span class="ui">送信する</span> を押します</li>
+  <li>「送信しました」と出て、シート <span class="ui">記録</span> に 1 行増えます</li>
+  <li>もう一度 <span class="ui">未回答の人に知らせる</span> を押しても、回答した自分には届きません</li>
+</ol>
+<div class="box info">
+  <p>「検知あり」で送ると、接続の設定で入れた「検知あり」を受け取る人に、Bot で【要確認】が届きます。</p>
+  <p>名簿の「本日休み」に印を付けた人には、未回答でも知らせません。</p>
+  <p>PC で試すときは、ブラウザーで <code>https://woff.worksmobile.com/woff/</code> の後ろに WOFF ID を付けた URL を開きます (LINE WORKS へのログインを求められます)。</p>
+</div>
+
+<h2>ステップ 6: 毎日自動で知らせる</h2>
+<ol class="steps">
+  <li>Apps Script で関数 <code>setupReminderTrigger</code> を選んで <span class="ui">実行</span> を押します</li>
+  <li>毎日 9:30 ごろに、未回答の人へのお知らせが動きます。時刻は Code.gs の <code>atHour(9).nearMinute(30)</code> を会社に合わせて変えます</li>
+</ol>
+
+<h2>コードを直したとき</h2>
+<p>ウェブアプリは、デプロイしたときのコードで動き続けます。<code>doPost</code> などを直したら、
+<span class="ui">デプロイ</span> → <span class="ui">デプロイを管理</span> → 鉛筆の絵 → <span class="ui">バージョン</span> を <b>新バージョン</b> にして <span class="ui">デプロイ</span> を押します。
+この方法なら URL は変わらないので、Endpoint URL を書き換えなくて済みます (<span class="ui">新しいデプロイ</span> を作ると URL が変わります)。</p>
+
+<h2>コードの中身</h2>
+<table>
+  <tr><th>関数</th><th>すること</th></tr>
+  <tr><td><code>doPost</code></td><td>入力画面からの回答を受け取る。本人を確かめてからシート「記録」に 1 行足す。「検知あり」なら知らせる</td></tr>
+  <tr><td><code>whoIs_</code></td><td>送られてきたアクセストークンで、LINE WORKS に「この人はだれか」を問い合わせる</td></tr>
+  <tr><td><code>remindUnanswered</code></td><td>今日の「運転前」がまだの人 (休みを除く) に、Bot で開くボタン付きのお知らせを送る</td></tr>
+  <tr><td><code>notifyDetected_</code></td><td>「検知あり」の回答を、知らせを受ける人に送る</td></tr>
+  <tr><td><code>setupReminderTrigger</code></td><td>毎日決まった時刻に <code>remindUnanswered</code> を動かす</td></tr>
+</table>
+<p>入力画面のページ: <a href="https://github.com/iwaohig/lineworks-gas-woff-handson/blob/main/docs/woff/alcohol/index.html">docs/woff/alcohol/index.html</a>。
+WOFF の準備 (<code>woff.init</code>)、名前の表示 (<code>woff.getProfile</code>)、アクセストークンを付けた送信 (<code>woff.getAccessToken</code>) をしています。</p>
+
+<h2>うまくいかないとき</h2>
+<table>
+  <tr><th>出たもの</th><th>見るところ</th></tr>
+  <tr><td>URL に woffId と api がありません</td><td>Endpoint URL をステップ 4 でできた URL にしたか</td></tr>
+  <tr><td>使用できない Scope が含まれています</td><td>Client App の OAuth Scopes に <code>openid</code> と <code>user.read</code> があるか (事前の準備 ①)</td></tr>
+  <tr><td>WOFF の初期化に失敗しました</td><td>WOFF ID が合っているか。Endpoint URL の WOFF ID と、開いた WOFF が同じか</td></tr>
+  <tr><td>送信に失敗しました: Failed to fetch</td><td>ウェブアプリの「アクセスできるユーザー」が「全員」か。URL が <code>/exec</code> で終わっているか</td></tr>
+  <tr><td>本人を確かめられませんでした (401 / 403)</td><td>Client App の Scope に <code>user.read</code> があるか。Scope を足したあとは、ミニアプリを一度閉じて開き直します</td></tr>
+  <tr><td>コードを直したのに変わらない</td><td>「コードを直したとき」のとおり、新バージョンでデプロイし直したか</td></tr>
+  <tr><td>Bot のお知らせが届かない</td><td>名簿のログイン ID が合っているか。Bot の利用範囲にその人が入っているか。WOFF ID を接続の設定に入れたか</td></tr>
+</table>
+
+<h2>本番で使うなら</h2>
+<ul>
+  <li><b>入力画面を自社に置く</b>: <a href="https://github.com/iwaohig/lineworks-gas-woff-handson/blob/main/docs/woff/alcohol/index.html">入力画面の HTML</a> を、HTTPS で公開できる自社のサーバーに置き、Endpoint URL をそちらに向けます。項目 (確認してくれた人の選択肢など) はこのファイルで変えられます</li>
+  <li><b>休みの人</b>: いまは名簿の「本日休み」を手で付けます。休暇の申請をシートで管理していれば、そこから自動で付けられます</li>
+  <li><b>記録の保存</b>: 記録はシートに残り続けます。保存の期間や見られる人は、会社の決まりに合わせてスプレッドシートの共有で管理します</li>
+</ul>
+
+<div class="next"><a href="teichi.html">← 1. 水揚げ速報を Bot で知らせる</a> ／ <a href="./">はじめに</a></div>
+</main>
+<script src="assets/code.js"></script>
+<script>
+(function () {
+  const PAGE = 'https://iwaohig.github.io/lineworks-gas-woff-handson/woff/alcohol/';
+  const woff = document.getElementById('b-woff');
+  const api = document.getElementById('b-api');
+  const out = document.getElementById('b-out');
+  const err = document.getElementById('b-err');
+  function build() {
+    const w = woff.value.trim();
+    const a = api.value.trim();
+    err.textContent = '';
+    out.value = '';
+    if (!w && !a) return;
+    if (!w) { err.textContent = 'WOFF ID を入れてください'; return; }
+    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(a)) {
+      err.textContent = 'ウェブアプリの URL は https://script.google.com/ で始まり /exec で終わります';
+      return;
+    }
+    // 入力画面は、ログインのあとの戻り先を同じ形 (URLSearchParams) で作るので、ここでもそれで組み立てる
+    out.value = PAGE + '?' + new URLSearchParams({ woffId: w, api: a }).toString();
+  }
+  woff.addEventListener('input', build);
+  api.addEventListener('input', build);
+  document.getElementById('b-copy').addEventListener('click', function () {
+    if (out.value) window.copyText(out.value, this);
+  });
+})();
+</script>
+</body></html>

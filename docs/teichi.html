@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1. 水揚げ速報を Bot で知らせる | LINE WORKS × Google Apps Script / WOFF ハンズオン</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top">
+  <div class="title">LINE WORKS × Google Apps Script / WOFF ハンズオン</div>
+  <nav>
+    <a href="./">はじめに</a>
+    <a href="prepare.html">事前の準備</a>
+    <a href="teichi.html" class="on">1. 水揚げ速報を Bot で知らせる</a>
+    <a href="alcohol.html">2. ミニアプリでアルコールチェック</a>
+  </nav>
+</header>
+<main>
+<h1>1. 水揚げ速報を Bot で知らせる</h1>
+<p class="lead">公開されている水揚げ速報 (PDF) を Apps Script で取り込み、スプレッドシートに 1 日 1 行で貯め、Bot でスマートフォンに知らせます。</p>
+
+<h2>しくみ</h2>
+<div class="flow">
+  <span>岩手県定置漁業協会<br><small>水揚げ速報 (PDF・毎日)</small></span><b>→ 取り込む</b>
+  <span>Google Apps Script<br><small>PDF を文字にして数字を読む</small></span><b>→ 記録する</b>
+  <span>スプレッドシート<br><small>シート「速報」</small></span><b>→ 知らせる</b>
+  <span>Bot<br><small>トークでスマホに届く</small></span>
+</div>
+<ul>
+  <li>元のデータ: <a href="https://www.echna.ne.jp/~isz/teichi/karendar.html">岩手県定置漁業協会 県下定置漁業水揚速報</a>。日ごとの PDF で掲載され、当日分は正午ごろに最終版になります。前の日付の PDF は時間がたつと見られなくなるので、毎日取り込んで貯めておくと、あとから推移をたどれます</li>
+  <li>本番では毎日決まった時刻に自動で動かします。今日は手で実行して、通知が届くまでを確かめます</li>
+</ul>
+
+<h2>ステップ 1: スプレッドシートを作り、コードを貼る</h2>
+<ol class="steps">
+  <li><a href="https://sheets.new" target="_blank" rel="noopener">新しいスプレッドシート</a> を作り、名前を <code>水揚げ速報</code> などにします</li>
+  <li>メニューの <span class="ui">拡張機能</span> → <span class="ui">Apps Script</span> を開きます</li>
+  <li>最初からある <code>コード.gs</code> の中身をすべて消し、下の <b>Code.gs</b> をコピーして貼ります</li>
+  <li>左の <span class="ui">ファイル</span> の <span class="ui">＋</span> → <span class="ui">スクリプト</span> で <code>LineWorks</code> という名前のファイルを足し、<b>LineWorks.gs</b> を貼ります</li>
+  <li>同じように <code>Setup</code> というファイルを足し、<b>Setup.gs</b> を貼ります</li>
+  <li>上の保存ボタン (フロッピーの絵) を押します</li>
+</ol>
+<div class="code" data-src="gas/teichi-notify/Code.gs"></div>
+<div class="code" data-src="gas/teichi-notify/LineWorks.gs"></div>
+<div class="code" data-src="gas/teichi-notify/Setup.gs"></div>
+<div class="box info"><p>Code.gs は「取ってくる・読む・貯める・知らせる」、LineWorks.gs は「LINE WORKS へのログインと Bot の送信」、Setup.gs は「接続の設定の画面」です。</p></div>
+
+<h2>ステップ 2: Drive API を足す</h2>
+<p>PDF を文字にするのに、Google ドライブの変換の機能を使います。</p>
+<ol class="steps">
+  <li>Apps Script の左の <span class="ui">サービス</span> の <span class="ui">＋</span> を押します</li>
+  <li><span class="ui">Drive API</span> を選び、バージョンは <code>v3</code>、ID は <code>Drive</code> のまま <span class="ui">追加</span> を押します</li>
+</ol>
+
+<h2>ステップ 3: 接続の設定を入れる</h2>
+<ol class="steps">
+  <li>スプレッドシートのタブに戻り、ページを再読み込みします。メニューに <span class="ui">LINE WORKS</span> が出ます</li>
+  <li><span class="ui">LINE WORKS</span> → <span class="ui">接続の設定</span> を押します</li>
+  <li>初めてのときは <span class="ui">承認が必要です</span> と出ます。下の「初めて実行するときの許可」のとおりに進めてから、もう一度 <span class="ui">接続の設定</span> を押します</li>
+  <li><a href="prepare.html">事前の準備</a> で控えた値を入れて <span class="ui">保存</span> を押します
+    <table>
+      <tr><th>欄</th><th>入れるもの</th></tr>
+      <tr><td>Client ID / Client Secret / Service Account</td><td>① Client App の値</td></tr>
+      <tr><td>Private Key</td><td>ダウンロードした <code>private_…key</code> をメモ帳などで開き、<code>-----BEGIN PRIVATE KEY-----</code> から <code>-----END PRIVATE KEY-----</code> まで全部</td></tr>
+      <tr><td>Bot ID</td><td>② Bot の値</td></tr>
+      <tr><td>通知を受け取る人のログイン ID</td><td>自分のログイン ID</td></tr>
+    </table>
+  </li>
+</ol>
+<div class="box info"><p>入れた値は Apps Script の「スクリプト プロパティ」に保存され、シートやコードには残りません。秘密の欄は、保存したあとは空欄に見えます (✓ が付いていれば入っています)。</p></div>
+
+<h3 id="h-auth">初めて実行するときの許可</h3>
+<p>自分で作ったスクリプトは、初めて動かすときに Google から確認が出ます。</p>
+<ol class="steps">
+  <li><span class="ui">続行</span> を押し、自分の Google アカウントを選びます</li>
+  <li><span class="ui">このアプリは Google で確認されていません</span> と出たら、<span class="ui">詳細</span> → <span class="ui">(プロジェクト名) (安全ではないページ) に移動</span> を押します</li>
+  <li>求められる権限 (スプレッドシート・外部への接続・ドライブなど) を確かめて <span class="ui">許可</span> を押します</li>
+</ol>
+<div class="box info"><p>「確認されていません」は、Google の審査を受けていない自作のスクリプトでは必ず出ます。自分で貼ったコードなので、そのまま進めて大丈夫です。</p></div>
+
+<h2>ステップ 4: テスト送信</h2>
+<ol class="steps">
+  <li><span class="ui">LINE WORKS</span> → <span class="ui">テスト送信 (自分に「こんにちは」)</span> を押します</li>
+  <li>スマートフォンの LINE WORKS に、Bot から「こんにちは。Apps Script から Bot で送っています。」が届けば、接続はできています</li>
+</ol>
+
+<h2>ステップ 5: 速報を取り込んで通知</h2>
+<ol class="steps">
+  <li><span class="ui">LINE WORKS</span> → <span class="ui">速報を取り込んで通知</span> を押します (10〜20 秒ほどかかります)</li>
+  <li>シート <span class="ui">速報</span> ができ、日付・合計・前日比・PDF のリンク・地区ごとの尾数が 1 行入ります</li>
+  <li>スマートフォンに、合計と多い地区、<span class="ui">PDF を開く</span> のリンクが届きます</li>
+</ol>
+<div class="box info">
+  <p>今日の速報がまだないとき (休場の日・正午前など) は、4 日前までさかのぼって、いちばん新しいものを取り込みます。</p>
+  <p>同じ日をもう一度取り込むと、その日の行を上書きします (行は増えません)。</p>
+</div>
+
+<h2>ステップ 6: 毎日自動で動かす</h2>
+<ol class="steps">
+  <li>Apps Script の上にある関数の選択で <code>setupTrigger</code> を選び、<span class="ui">実行</span> を押します</li>
+  <li>毎日 12:30 ごろに <code>runToday</code> (速報を取り込んで通知) が動くようになります。左の <span class="ui">トリガー</span> (時計の絵) で確かめられます</li>
+  <li>止めるときは <code>deleteTrigger</code> を実行します</li>
+</ol>
+<div class="box info"><p>朝に前の日の最終版を受け取りたいときは、Code.gs の <code>setupTrigger</code> の <code>atHour(12).nearMinute(30)</code> を <code>atHour(7)</code> などに変えて、もう一度実行します。</p></div>
+
+<h2>コードの中身</h2>
+<table>
+  <tr><th>関数</th><th>すること</th></tr>
+  <tr><td><code>runToday</code></td><td>いちばん新しい速報を探して、読む → シートに書く → Bot で知らせる。トリガーもこれを呼びます</td></tr>
+  <tr><td><code>fetchPdf_</code></td><td>日付から PDF の URL (<code>soku年月日.pdf</code>) を組み立てて取りにいく</td></tr>
+  <tr><td><code>pdfToText_</code></td><td>PDF を Google ドキュメントに変換して文字を取り出す。変換したファイルはゴミ箱に入れる</td></tr>
+  <tr><td><code>parseReport_</code></td><td>「〇〇地区計」と「合計」の行から数字を読む</td></tr>
+  <tr><td><code>saveToSheet_</code></td><td>シート「速報」に 1 日 1 行で書く。地区が増えたら列を足す</td></tr>
+  <tr><td><code>notify_</code></td><td>Bot で合計・多い地区・PDF のリンクを送る</td></tr>
+  <tr><td><code>lwGetAccessToken_</code></td><td>Service Account と Private Key で LINE WORKS にログインし、Bot を動かす許可 (アクセストークン) をもらう</td></tr>
+  <tr><td><code>runForDate</code></td><td>日付を指定して取り込む (例: <code>runForDate('2026-12-01')</code>)。通知はしない</td></tr>
+  <tr><td><code>debugPdfText</code></td><td>読み取った結果と元の文字をログに出す。数字がおかしいときの確かめ用</td></tr>
+</table>
+
+<h3>表を読むときの落とし穴</h3>
+<p>PDF の表は、数字がどの列のものかを見分けて読む必要があります。速報の行は「鮭の尾数・平年比 (%)・過去 5 年の平均」の並びで、
+その日の鮭が 0 尾だと、尾数と % が空欄になり、平均の数字だけが残ります。
+見本では「数字・数字%・数字」がそろう行だけを尾数として読み、数字が 1 つだけの行は 0 尾として読んでいます。
+地区の尾数を足した数と、表の合計が合うかで確かめられます。</p>
+
+<h2>うまくいかないとき</h2>
+<table>
+  <tr><th>出たもの</th><th>見るところ</th></tr>
+  <tr><td>スクリプト プロパティが足りません</td><td>接続の設定で ✓ が付いていない欄があります</td></tr>
+  <tr><td>アクセストークンを取れませんでした</td><td>Client ID・Client Secret・Service Account・Private Key のどれかが違います。Private Key は BEGIN と END の行まで入っているか</td></tr>
+  <tr><td>送信に失敗しました (403 など)</td><td>Client App の Scope に <code>bot</code> があるか / 管理者画面で Bot を追加し、利用範囲に自分が入っているか / Bot ID が合っているか</td></tr>
+  <tr><td>Drive が定義されていません</td><td>ステップ 2 の Drive API を足していません</td></tr>
+  <tr><td>速報が見つかりませんでした</td><td>4 日以上休場が続いているか、掲載が遅れています。日をおいて試すか、<code>runForDate</code> で日付を指定します</td></tr>
+  <tr><td>数字は読み取れませんでした</td><td>PDF の形が変わった可能性があります。<code>debugPdfText</code> を実行してログを見ます。通知には PDF のリンクが付くので、元の表は見られます</td></tr>
+  <tr><td>メニューに LINE WORKS が出ない</td><td>スプレッドシートを再読み込みします。Setup.gs を貼って保存したか</td></tr>
+</table>
+
+<h2>広げるなら</h2>
+<ul>
+  <li><b>トークルームに送る</b>: <code>notify_</code> の <code>lwSendToUser_(to, …)</code> を <code>lwSendToChannel_(チャンネル ID, …)</code> に変えると、Bot を招待したトークルームに届きます</li>
+  <li><b>ほかの情報源</b>: 魚市場や漁協の情報も、URL と読み方 (<code>parseReport_</code>) を変えれば同じ形で足せます</li>
+  <li><b>ひとことを添える</b>: 貯めたシートから「先週との比べ」を計算して、通知に一行足せます</li>
+</ul>
+
+<div class="next"><a href="prepare.html">← 事前の準備</a> ／ <a href="alcohol.html">次へ: 2. ミニアプリでアルコールチェック →</a></div>
+</main>
+<script src="assets/code.js"></script>
+</body></html>

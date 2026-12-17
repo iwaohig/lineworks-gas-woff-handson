@@ -1,12 +1,76 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LINE WORKS × GAS / WOFF ハンズオン</title>
-<style>body{font:15px/1.7 -apple-system,"Hiragino Sans","Meiryo",sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;color:#202936}h1{font-size:22px}code{background:#f0f4f8;padding:1px 4px;border-radius:4px}</style>
+<title>LINE WORKS × Google Apps Script / WOFF ハンズオン</title>
+<link rel="stylesheet" href="assets/style.css">
 </head><body>
-<h1>LINE WORKS × Google Apps Script / WOFF ハンズオン</h1>
-<p>手順書は準備中です。</p>
-<ul>
-<li>1. 水揚げ速報を Bot で知らせる (Google Apps Script)</li>
-<li>2. WOFF でアルコールチェック: 画面 <code>woff/alcohol/</code></li>
-</ul>
+<header class="top">
+  <div class="title">LINE WORKS × Google Apps Script / WOFF ハンズオン</div>
+  <nav>
+    <a href="./" class="on">はじめに</a>
+    <a href="prepare.html">事前の準備</a>
+    <a href="teichi.html">1. 水揚げ速報を Bot で知らせる</a>
+    <a href="alcohol.html">2. ミニアプリでアルコールチェック</a>
+  </nav>
+</header>
+<main>
+<h1>はじめに</h1>
+<p class="lead">LINE WORKS の Bot とミニアプリ (WOFF) を、Google のスプレッドシートと Apps Script で動かします。
+見本のコードを貼り付けて動かし、「データが届く」「画面から入力して記録が貯まる」ところまでを手元で確かめます。</p>
+
+<h2>今日作るもの</h2>
+<div class="cards">
+  <div class="card">
+    <h3>1. 水揚げ速報を Bot で知らせる</h3>
+    <p>岩手県定置漁業協会が毎日公開している水揚げ速報 (PDF) を Apps Script で取り込み、スプレッドシートに貯め、Bot でスマートフォンに知らせます。</p>
+    <p><a href="teichi.html">手順を見る →</a></p>
+  </div>
+  <div class="card">
+    <h3>2. ミニアプリでアルコールチェック</h3>
+    <p>LINE WORKS の中で開く入力画面 (WOFF) から回答し、記録をスプレッドシートに貯めます。まだ回答していない人にだけ Bot で知らせます。</p>
+    <p><a href="alcohol.html">手順を見る →</a></p>
+  </div>
+</div>
+
+<p>2 本とも、組み合わせは同じです。</p>
+<div class="flow">
+  <span>きっかけ<br><small>決まった時刻 / 画面からの送信</small></span><b>→</b>
+  <span>Google Apps Script<br><small>取ってくる・確かめる</small></span><b>→</b>
+  <span>スプレッドシート<br><small>1 行ずつ貯める</small></span><b>→</b>
+  <span>LINE WORKS の Bot<br><small>トークで知らせる</small></span>
+</div>
+
+<h2>進め方</h2>
+<table>
+  <tr><th>順番</th><th>中身</th><th>だれが</th></tr>
+  <tr><td><a href="prepare.html">事前の準備</a></td><td>Developer Console で Client App・Bot・WOFF を登録し、管理者画面で Bot を追加する</td><td>LINE WORKS の管理者 (当日に一緒に行うこともできます)</td></tr>
+  <tr><td><a href="teichi.html">1 本目</a></td><td>スプレッドシートにコードを貼る → 接続の設定 → 手で実行して通知が届くのを確かめる → 毎日の自動実行</td><td>受講する方</td></tr>
+  <tr><td><a href="alcohol.html">2 本目</a></td><td>コードを貼る → ウェブアプリとして公開 → ミニアプリを開いて送信 → 未回答の人に知らせる</td><td>受講する方</td></tr>
+</table>
+
+<h2>用意するもの</h2>
+<table>
+  <tr><th>もの</th><th>使うところ</th></tr>
+  <tr><td>PC (Google Chrome がおすすめ)</td><td>スプレッドシートと Apps Script、Developer Console の操作</td></tr>
+  <tr><td>Google アカウント</td><td>スプレッドシートと Apps Script を作る。会社で使っているものがあれば、そちらがおすすめです</td></tr>
+  <tr><td>スマートフォン (LINE WORKS アプリ)</td><td>Bot の通知を受け取る、ミニアプリを開く</td></tr>
+  <tr><td>LINE WORKS の管理者の権限</td><td>事前の準備 (Developer Console・管理者画面) だけで使います</td></tr>
+</table>
+
+<h2>秘密の値の扱い</h2>
+<div class="box warn">
+  <p>Client Secret と Private Key (秘密鍵) は、会社の LINE WORKS を外から動かせる鍵です。</p>
+  <p>・コードやシートには書かず、Apps Script の「スクリプト プロパティ」にだけ入れます (見本はそのように作ってあります)</p>
+  <p>・トーク・メール・画面共有に出さないでください。講師も受け取りません</p>
+  <p>・Private Key のファイルは、設定が終わったら安全な場所に保管するか消してください。漏れたかもしれないときは Developer Console で再発行できます</p>
+</div>
+
+<h2>このページについて</h2>
+<p>見本のコードはすべて <a href="https://github.com/iwaohig/lineworks-gas-woff-handson">GitHub のリポジトリ</a> にあります。
+手順書の中のコードもここから読み込んでいるので、いつでも最新の見本をコピーできます。</p>
+<p>参考: <a href="https://developers.worksmobile.com/jp/docs/introduction">LINE WORKS Developers</a> /
+<a href="https://developers.worksmobile.com/jp/docs/woff">WOFF</a> /
+<a href="https://developers.google.com/apps-script?hl=ja">Google Apps Script</a></p>
+
+<div class="next"><a href="prepare.html">次へ: 事前の準備 →</a></div>
+</main>
 </body></html>
