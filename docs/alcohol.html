@@ -81,8 +81,9 @@
 </div>
 <p>入れた値はこのページの中で組み立てるだけで、どこにも送りません。</p>
 <ol class="steps">
-  <li><a href="https://dev.worksmobile.com/jp/">Developer Console</a> の <span class="ui">WOFF</span> で、事前の準備で登録したアプリを開きます</li>
-  <li><span class="ui">Endpoint URL</span> を、上でできた URL に書き換えて保存します</li>
+  <li><a href="https://dev.worksmobile.com/jp/">Developer Console</a> の <span class="ui">ClientApp</span> で、事前の準備で作ったアプリを開きます</li>
+  <li><span class="ui">WOFFアプリ</span> の <span class="ui">WOFF List</span> で、登録した WOFF の <span class="ui">変更</span> を押します</li>
+  <li><span class="ui">Endpoint URL</span> を、上でできた URL に書き換えて <span class="ui">保存</span> を押します</li>
 </ol>
 
 <h2>ステップ 5: 名簿を作り、Bot から開いて回答する</h2>
@@ -133,7 +134,7 @@ WOFF の準備 (<code>woff.init</code>)、名前の表示 (<code>woff.getProfile
   <tr><td>送信に失敗しました: Failed to fetch</td><td>ウェブアプリの「アクセスできるユーザー」が「全員」か。URL が <code>/exec</code> で終わっているか</td></tr>
   <tr><td>本人を確かめられませんでした (401 / 403)</td><td>Client App の Scope に <code>user.read</code> があるか。Scope を足したあとは、ミニアプリを一度閉じて開き直します</td></tr>
   <tr><td>コードを直したのに変わらない</td><td>「コードを直したとき」のとおり、新バージョンでデプロイし直したか</td></tr>
-  <tr><td>Bot のお知らせが届かない</td><td>名簿のログイン ID が合っているか。Bot の利用範囲にその人が入っているか。WOFF ID を接続の設定に入れたか</td></tr>
+  <tr><td>Bot のお知らせが届かない</td><td>名簿のログイン ID が合っているか。管理者画面の Bot の使用権限にその人が入っているか。WOFF ID を接続の設定に入れたか</td></tr>
 </table>
 
 <h2>本番で使うなら</h2>
