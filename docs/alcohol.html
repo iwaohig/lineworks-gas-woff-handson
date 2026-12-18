@@ -53,6 +53,7 @@
   <li><span class="ui">「検知あり」を受け取る人のログイン ID</span> に、安全運転管理者など、知らせを受ける人を入れます (今日は自分)</li>
   <li><span class="ui">WOFF ID</span> に、事前の準備の ④ で控えた WOFF ID を入れて保存します</li>
 </ol>
+<div class="box info"><p>保存すると「○ 件を保存しました」と出ます。表示されている欄も保存し直すので、入れた欄より多い件数になることがあります。秘密の欄は、空のままなら前の値が残ります。</p></div>
 
 <h2>ステップ 3: ウェブアプリとして公開する</h2>
 <p>入力画面から回答を受け取れるように、Apps Script をウェブアプリにします。</p>
@@ -90,11 +91,11 @@
 <ol class="steps">
   <li>スプレッドシートの <span class="ui">LINE WORKS</span> → <span class="ui">未回答の人に知らせる</span> を一度押します。シート <span class="ui">名簿</span> と <span class="ui">記録</span> ができます (このときはまだ 0 人)</li>
   <li><span class="ui">名簿</span> の 2 行目に、自分のログイン ID と名前を入れます</li>
-  <li>もう一度 <span class="ui">未回答の人に知らせる</span> を押します</li>
+  <li>もう一度 <span class="ui">未回答の人に知らせる</span> を押します。右下に「お知らせを送った人: 1 人 / 回答済み: 0 人 / 休み: 0 人」と出ます</li>
   <li>スマートフォンに Bot から「今日のアルコールチェック (運転前) がまだです。」が届きます。<span class="ui">アルコールチェックを開く</span> を押します</li>
   <li>ミニアプリが開き、自分の名前が入っています。区分・検知・確認してくれた人を選んで <span class="ui">送信する</span> を押します</li>
   <li>「送信しました」と出て、シート <span class="ui">記録</span> に 1 行増えます</li>
-  <li>もう一度 <span class="ui">未回答の人に知らせる</span> を押しても、回答した自分には届きません</li>
+  <li>もう一度 <span class="ui">未回答の人に知らせる</span> を押すと「送った人: 0 人 / 回答済み: 1 人」と出て、回答した自分には届きません</li>
 </ol>
 <div class="box info">
   <p>「検知あり」で送ると、接続の設定で入れた「検知あり」を受け取る人に、Bot で【要確認】が届きます。</p>
@@ -118,7 +119,8 @@
   <tr><th>関数</th><th>すること</th></tr>
   <tr><td><code>doPost</code></td><td>入力画面からの回答を受け取る。本人を確かめてからシート「記録」に 1 行足す。「検知あり」なら知らせる</td></tr>
   <tr><td><code>whoIs_</code></td><td>送られてきたアクセストークンで、LINE WORKS に「この人はだれか」を問い合わせる</td></tr>
-  <tr><td><code>remindUnanswered</code></td><td>今日の「運転前」がまだの人 (休みを除く) に、Bot で開くボタン付きのお知らせを送る</td></tr>
+  <tr><td><code>remindUnanswered</code></td><td>今日の「運転前」がまだの人 (休みを除く) に、Bot で開くボタン付きのお知らせを送る。送った人数を右下に出す</td></tr>
+  <tr><td><code>lwUserId_</code></td><td>名簿のログイン ID を、記録に入る LINE WORKS の内部の ID に置き換える (回答済みかを比べるため)</td></tr>
   <tr><td><code>notifyDetected_</code></td><td>「検知あり」の回答を、知らせを受ける人に送る</td></tr>
   <tr><td><code>setupReminderTrigger</code></td><td>毎日決まった時刻に <code>remindUnanswered</code> を動かす</td></tr>
 </table>
@@ -134,6 +136,7 @@ WOFF の準備 (<code>woff.init</code>)、名前の表示 (<code>woff.getProfile
   <tr><td>送信に失敗しました: Failed to fetch</td><td>ウェブアプリの「アクセスできるユーザー」が「全員」か。URL が <code>/exec</code> で終わっているか</td></tr>
   <tr><td>本人を確かめられませんでした (401 / 403)</td><td>Client App の Scope に <code>user.read</code> があるか。Scope を足したあとは、ミニアプリを一度閉じて開き直します</td></tr>
   <tr><td>コードを直したのに変わらない</td><td>「コードを直したとき」のとおり、新バージョンでデプロイし直したか</td></tr>
+  <tr><td>送れなかった人: ○○ (ID を確かめてください)</td><td>名簿のログイン ID が違うか、その人が会社にいません。ほかの人には送られています</td></tr>
   <tr><td>Bot のお知らせが届かない</td><td>名簿のログイン ID が合っているか。管理者画面の Bot の使用権限にその人が入っているか。WOFF ID を接続の設定に入れたか</td></tr>
 </table>
 
