@@ -1,0 +1,112 @@
+{
+ "tag": "事前の準備 ③",
+ "out": "prepare-3",
+ "scenes": {
+  "s1": [
+   {
+    "kind": "title",
+    "img": "../../docs/img/prepare-admin-bot-list.png",
+    "lines": [
+     [
+      "事前の準備",
+      44,
+      "navy"
+     ],
+     [
+      "③ 管理者画面で Bot を追加する",
+      64,
+      "navy"
+     ]
+    ]
+   }
+  ],
+  "s2": [
+   {
+    "at": 0,
+    "img": "../../docs/img/prepare-admin-bot-list.png",
+    "hl": [
+     [
+      48,
+      15,
+      196,
+      42
+     ],
+     [
+      895,
+      60,
+      972,
+      99
+     ]
+    ]
+   }
+  ],
+  "s3": [
+   {
+    "at": 0,
+    "img": "../../docs/img/prepare-admin-bot-list.png",
+    "hl": [
+     155,
+     300,
+     310,
+     342
+    ]
+   }
+  ],
+  "s4": [
+   {
+    "at": 0,
+    "img": "../../docs/img/prepare-admin-bot-permission.png",
+    "hl": [
+     [
+      20,
+      295,
+      132,
+      322
+     ],
+     [
+      266,
+      330,
+      360,
+      364
+     ],
+     [
+      309,
+      621,
+      377,
+      660
+     ]
+    ]
+   }
+  ],
+  "s5": [
+   {
+    "at": 0,
+    "img": "../../docs/img/prepare-admin-bot-permission.png",
+    "hl": [
+     20,
+     268,
+     92,
+     293
+    ]
+   }
+  ],
+  "s6": [
+   {
+    "kind": "title",
+    "img": "../../docs/img/prepare-admin-bot-permission.png",
+    "lines": [
+     [
+      "Bot の準備ができました",
+      52,
+      "navy"
+     ],
+     [
+      "控えた値は「接続の設定」で使います",
+      44,
+      "green"
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "tag": "事前の準備 ②",
+ "out": "prepare-2",
+ "scenes": {
+  "s1": [
+   {
+    "kind": "title",
+    "img": "../../docs/img/prepare-bot-form.png",
+    "lines": [
+     [
+      "事前の準備",
+      44,
+      "navy"
+     ],
+     [
+      "② Bot を登録する",
+      64,
+      "navy"
+     ]
+    ]
+   }
+  ],
+  "s2": [
+   {
+    "at": 0,
+    "img": "../../docs/img/prepare-bot-form.png",
+    "hl": [
+     [
+      288,
+      115,
+      500,
+      245
+     ],
+     [
+      275,
+      270,
+      700,
+      297
+     ],
+     [
+      288,
+      325,
+      700,
+      388
+     ]
+    ],
+    "crop": [
+     0,
+     90,
+     800,
+     400
+    ]
+   }
+  ],
+  "s3": [
+   {
+    "at": 0,
+    "img": "../../docs/img/prepare-bot-form.png",
+    "hl": [
+     283,
+     508,
+     412,
+     538
+    ],
+    "crop": [
+     0,
+     380,
+     800,
+     707
+    ]
+   }
+  ],
+  "s4": [
+   {
+    "at": 0,
+    "img": "../../docs/img/prepare-bot-form.png",
+    "hl": [
+     283,
+     568,
+     500,
+     594
+    ],
+    "crop": [
+     0,
+     380,
+     800,
+     707
+    ]
+   }
+  ],
+  "s5": [
+   {
+    "at": 0,
+    "img": "../../docs/img/prepare-bot-form.png",
+    "hl": [
+     50,
+     412,
+     480,
+     440
+    ],
+    "crop": [
+     0,
+     250,
+     800,
+     560
+    ]
+   }
+  ],
+  "s6": [
+   {
+    "kind": "title",
+    "img": "../../docs/img/prepare-bot-form.png",
+    "lines": [
+     [
+      "Bot を登録しました",
+      52,
+      "navy"
+     ],
+     [
+      "次は「③ 管理者画面で Bot を追加する」",
+      44,
+      "green"
+     ]
+    ]
+   }
+  ]
+ }
+}

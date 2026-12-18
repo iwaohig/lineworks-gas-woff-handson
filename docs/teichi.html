@@ -28,6 +28,7 @@
 </ul>
 
 <h2>ステップ 1: スプレッドシートを作り、コードを貼る</h2>
+<figure class="video"><video controls preload="none" poster="video/teichi-step1.jpg" src="video/teichi-step1.mp4"></video><figcaption>動画で見る (約 70 秒、音声あり)。スプレッドシートを作り、3 つのファイルを貼って保存するまで</figcaption></figure>
 <ol class="steps">
   <li><a href="https://sheets.new" target="_blank" rel="noopener">新しいスプレッドシート</a> を作り、名前を <code>水揚げ速報</code> などにします</li>
   <li>メニューの <span class="ui">拡張機能</span> → <span class="ui">Apps Script</span> を開きます</li>
@@ -42,6 +43,7 @@
 <div class="box info"><p>Code.gs は「取ってくる・読む・貯める・知らせる」、LineWorks.gs は「LINE WORKS へのログインと Bot の送信」、Setup.gs は「接続の設定の画面」です。</p></div>
 
 <h2>ステップ 2: Drive API を足す</h2>
+<figure class="video"><video controls preload="none" poster="video/teichi-step2.jpg" src="video/teichi-step2.mp4"></video><figcaption>動画で見る (約 40 秒、音声あり)。サービスに Drive API (v3) を足すまで</figcaption></figure>
 <p>PDF を文字にするのに、Google ドライブの変換の機能を使います。</p>
 <ol class="steps">
   <li>Apps Script の左の <span class="ui">サービス</span> の <span class="ui">＋</span> を押します</li>
@@ -78,12 +80,14 @@
 <div class="box info"><p>「確認されていません」は、Google の審査を受けていない自作のスクリプトでは必ず出ます。自分で貼ったコードなので、そのまま進めて大丈夫です。</p></div>
 
 <h2>ステップ 4: テスト送信</h2>
+<figure class="video"><video controls preload="none" poster="video/teichi-step4.jpg" src="video/teichi-step4.mp4"></video><figcaption>動画で見る (約 40 秒、音声あり)。テスト送信から Bot のメッセージが届くまで</figcaption></figure>
 <ol class="steps">
   <li><span class="ui">LINE WORKS</span> → <span class="ui">テスト送信 (自分に「こんにちは」)</span> を押します</li>
   <li>スマートフォンの LINE WORKS に、Bot から「こんにちは。Apps Script から Bot で送っています。」が届けば、接続はできています</li>
 </ol>
 
 <h2>ステップ 5: 速報を取り込んで通知</h2>
+<figure class="video"><video controls preload="none" poster="video/teichi-step5.jpg" src="video/teichi-step5.mp4"></video><figcaption>動画で見る (約 60 秒、音声あり)。取り込み、シートの 1 行、トークへの通知まで</figcaption></figure>
 <ol class="steps">
   <li><span class="ui">LINE WORKS</span> → <span class="ui">速報を取り込んで通知</span> を押します (10〜20 秒ほどかかります)</li>
   <li>シート <span class="ui">速報</span> ができ、日付・合計・前日比・PDF のリンク・地区ごとの尾数が 1 行入ります
@@ -97,6 +101,7 @@
 </div>
 
 <h2>ステップ 6: 毎日自動で動かす</h2>
+<figure class="video"><video controls preload="none" poster="video/teichi-step6.jpg" src="video/teichi-step6.mp4"></video><figcaption>動画で見る (約 40 秒、音声あり)。setupTrigger の実行とトリガーの確かめ方</figcaption></figure>
 <ol class="steps">
   <li>Apps Script の上にある関数の選択で <code>setupTrigger</code> を選び、<span class="ui">実行</span> を押します</li>
   <li>毎日 12:30 ごろに <code>runToday</code> (速報を取り込んで通知) が動くようになります。左の <span class="ui">トリガー</span> (時計の絵) で確かめられます</li>

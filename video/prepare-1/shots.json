@@ -1,0 +1,170 @@
+{
+ "tag": "事前の準備 ①",
+ "out": "prepare-1",
+ "scenes": {
+  "s1": [
+   {
+    "kind": "title",
+    "img": "../../docs/img/prepare-app-list.png",
+    "lines": [
+     [
+      "事前の準備",
+      44,
+      "navy"
+     ],
+     [
+      "① Client App を作る",
+      64,
+      "navy"
+     ]
+    ]
+   }
+  ],
+  "s2": [
+   {
+    "at": 0,
+    "img": "../../docs/img/prepare-app-list.png",
+    "hl": [
+     [
+      40,
+      85,
+      140,
+      115
+     ],
+     [
+      370,
+      180,
+      490,
+      275
+     ]
+    ]
+   }
+  ],
+  "s3": [
+   {
+    "at": 0,
+    "img": "../../docs/img/prepare-app-new.png",
+    "hl": [
+     [
+      45,
+      82,
+      150,
+      108
+     ],
+     [
+      45,
+      125,
+      392,
+      160
+     ],
+     [
+      115,
+      297,
+      232,
+      325
+     ]
+    ]
+   }
+  ],
+  "s4": [
+   {
+    "at": 0,
+    "img": "../../docs/img/prepare-app-credentials.png",
+    "hl": [
+     255,
+     238,
+     305,
+     267
+    ]
+   },
+   {
+    "at": 0.35,
+    "img": "../../docs/img/prepare-scope.png",
+    "hl": [
+     [
+      25,
+      205,
+      625,
+      262
+     ],
+     [
+      25,
+      480,
+      625,
+      545
+     ],
+     [
+      255,
+      745,
+      302,
+      775
+     ]
+    ]
+   }
+  ],
+  "s5": [
+   {
+    "at": 0,
+    "img": "../../docs/img/prepare-app-credentials.png",
+    "hl": [
+     [
+      10,
+      45,
+      495,
+      80
+     ],
+     [
+      10,
+      98,
+      402,
+      130
+     ]
+    ]
+   }
+  ],
+  "s6": [
+   {
+    "at": 0,
+    "img": "../../docs/img/prepare-service-account.png",
+    "hl": [
+     [
+      10,
+      48,
+      560,
+      84
+     ],
+     [
+      255,
+      100,
+      350,
+      130
+     ]
+    ],
+    "crop": [
+     0,
+     0,
+     820,
+     200
+    ]
+   }
+  ],
+  "s7": [
+   {
+    "kind": "title",
+    "img": "../../docs/img/prepare-app-credentials.png",
+    "lines": [
+     [
+      "秘密の値はトークやメールに貼らない",
+      52,
+      "navy"
+     ],
+     [
+      "次は「② Bot を登録する」",
+      44,
+      "green"
+     ]
+    ]
+   }
+  ]
+ }
+}

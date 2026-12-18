@@ -1,0 +1,17 @@
+{"tag": "1 本目 ステップ 3", "out": "teichi-step3",
+ "scenes": {
+  "s1": [{"kind": "title", "img": "frames/f1.jpg", "lines": [["LINE WORKS × スプレッドシート", 44, "navy"], ["接続の設定を入れる", 72, "navy"]]}],
+  "s2": [{"img": "frames/f1.jpg", "crop": [0, 0, 1250, 517], "hl": [590, 32, 678, 56]}],
+  "s3": [{"img": "frames/f2.jpg", "crop": [0, 0, 1250, 517], "hl": [592, 60, 884, 88]},
+         {"at": 0.42, "img": "frames/f3.jpg", "crop": [160, 60, 1410, 577], "hl": [962, 380, 1018, 414]}],
+  "s5": [{"kind": "popup", "back": "frames/f1.jpg", "img": "frames/a43.png", "crop": [8, 62, 658, 792], "hl": [160, 478, 526, 508]}],
+  "s6": [{"kind": "popup", "back": "frames/f1.jpg", "img": "frames/a44.png", "crop": [8, 62, 658, 792]},
+         {"at": 0.3, "kind": "popup", "back": "frames/f1.jpg", "img": "frames/a46.png", "crop": [8, 62, 658, 792], "hl": [106, 316, 240, 352]},
+         {"at": 0.62, "kind": "popup", "back": "frames/f1.jpg", "img": "frames/a49.png", "crop": [8, 62, 658, 792], "hl": [106, 730, 548, 776]}],
+  "s7": [{"img": "frames/f4.jpg", "crop": [380, 36, 1190, 650], "hl": [575, 120, 995, 495]}],
+  "s8": [{"img": "frames/f5.jpg", "crop": [380, 36, 1190, 650], "hl": [575, 120, 995, 282], "dots": [[581, 195, 986, 225]], "sample": true},
+         {"at": 0.5, "img": "frames/f6.jpg", "crop": [380, 36, 1190, 650], "hl": [575, 288, 995, 495], "dots": [[581, 195, 986, 225]], "sample": true}],
+  "s9": [{"img": "frames/f7.jpg", "crop": [380, 36, 1190, 650], "hl": [642, 503, 890, 530], "dots": [[581, 195, 986, 225]], "sample": true},
+         {"at": 0.45, "img": "frames/f8.jpg", "crop": [380, 36, 1190, 650], "hl": [578, 120, 995, 495], "sample": true}],
+  "s10": [{"kind": "title", "img": "frames/f8.jpg", "lines": [["接続の準備ができました", 60, "navy"], ["次は「テスト送信」", 44, "green"]]}]
+ }}
