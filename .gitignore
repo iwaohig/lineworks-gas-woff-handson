@@ -2,3 +2,5 @@
 tools/
 *.key
 .env
+video/*/raw/
+video/*/build/
