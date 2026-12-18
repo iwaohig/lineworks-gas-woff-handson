@@ -60,7 +60,8 @@
 <ol class="steps">
   <li>Apps Script の右上の <span class="ui">デプロイ</span> → <span class="ui">新しいデプロイ</span> を押します</li>
   <li><span class="ui">種類の選択</span> の歯車 → <span class="ui">ウェブアプリ</span> を選びます</li>
-  <li><span class="ui">次のユーザーとして実行</span> は <b>自分</b>、<span class="ui">アクセスできるユーザー</span> は <b>全員</b> にします</li>
+  <li><span class="ui">次のユーザーとして実行</span> は <b>自分</b>、<span class="ui">アクセスできるユーザー</span> は <b>全員</b> にします
+    <figure class="shot"><img src="img/alcohol-deploy.png" alt="ウェブアプリの設定。「自分」「全員」にします (アカウント名は伏せています)" loading="lazy"><figcaption>ウェブアプリの設定。「自分」「全員」にします (アカウント名は伏せています)</figcaption></figure></li>
   <li><span class="ui">デプロイ</span> を押し、許可を求められたら進めます</li>
   <li>表示された <span class="ui">ウェブアプリ</span> の URL (<code>https://script.google.com/macros/s/…/exec</code>) をコピーします</li>
 </ol>
@@ -83,18 +84,22 @@
 <p>入れた値はこのページの中で組み立てるだけで、どこにも送りません。</p>
 <ol class="steps">
   <li><a href="https://dev.worksmobile.com/jp/">Developer Console</a> の <span class="ui">ClientApp</span> で、事前の準備で作ったアプリを開きます</li>
-  <li><span class="ui">WOFFアプリ</span> の <span class="ui">WOFF List</span> で、登録した WOFF の <span class="ui">変更</span> を押します</li>
+  <li><span class="ui">WOFFアプリ</span> の <span class="ui">WOFF List</span> で、登録した WOFF の <span class="ui">変更</span> を押します
+    <figure class="shot"><img src="img/alcohol-woff-endpoint.png" alt="Endpoint URL を書き換えます (ID と URL の後半は伏せています)" loading="lazy" style="max-width:600px"><figcaption>Endpoint URL を書き換えます (ID と URL の後半は伏せています)</figcaption></figure></li>
   <li><span class="ui">Endpoint URL</span> を、上でできた URL に書き換えて <span class="ui">保存</span> を押します</li>
 </ol>
 
 <h2>ステップ 5: 名簿を作り、Bot から開いて回答する</h2>
 <ol class="steps">
   <li>スプレッドシートの <span class="ui">LINE WORKS</span> → <span class="ui">未回答の人に知らせる</span> を一度押します。シート <span class="ui">名簿</span> と <span class="ui">記録</span> ができます (このときはまだ 0 人)</li>
-  <li><span class="ui">名簿</span> の 2 行目に、自分のログイン ID と名前を入れます</li>
+  <li><span class="ui">名簿</span> の 2 行目に、自分のログイン ID と名前を入れます
+    <figure class="shot"><img src="img/alcohol-members.png" alt="シート「名簿」。A 列はログイン ID で構いません" loading="lazy" style="max-width:560px"><figcaption>シート「名簿」。A 列はログイン ID で構いません</figcaption></figure></li>
   <li>もう一度 <span class="ui">未回答の人に知らせる</span> を押します。右下に「お知らせを送った人: 1 人 / 回答済み: 0 人 / 休み: 0 人」と出ます</li>
   <li>スマートフォンに Bot から「今日のアルコールチェック (運転前) がまだです。」が届きます。<span class="ui">アルコールチェックを開く</span> を押します</li>
-  <li>ミニアプリが開き、自分の名前が入っています。区分・検知・確認してくれた人を選んで <span class="ui">送信する</span> を押します</li>
-  <li>「送信しました」と出て、シート <span class="ui">記録</span> に 1 行増えます</li>
+  <li>ミニアプリが開き、自分の名前が入っています。区分・検知・確認してくれた人を選んで <span class="ui">送信する</span> を押します
+    <figure class="shot"><img src="img/alcohol-woff-form.png" alt="ミニアプリの入力画面 (PC のブラウザーで開いたところ。スマートフォンでも同じ)" loading="lazy" style="max-width:590px"><figcaption>ミニアプリの入力画面 (PC のブラウザーで開いたところ。スマートフォンでも同じ)</figcaption></figure></li>
+  <li>「送信しました」と出て、シート <span class="ui">記録</span> に 1 行増えます
+    <figure class="shot"><img src="img/alcohol-records.png" alt="シート「記録」。ユーザー ID は LINE WORKS の内部の ID です (写真では伏せています)" loading="lazy"><figcaption>シート「記録」。ユーザー ID は LINE WORKS の内部の ID です (写真では伏せています)</figcaption></figure></li>
   <li>もう一度 <span class="ui">未回答の人に知らせる</span> を押すと「送った人: 0 人 / 回答済み: 1 人」と出て、回答した自分には届きません</li>
 </ol>
 <div class="box info">

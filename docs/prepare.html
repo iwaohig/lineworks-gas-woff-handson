@@ -25,8 +25,10 @@
 <h2>① Client App を作る</h2>
 <ol class="steps">
   <li><a href="https://dev.worksmobile.com/jp/">Developer Console</a> に管理者のアカウントでログインします</li>
-  <li>左のメニューの <span class="ui">API</span> → <span class="ui">ClientApp</span> を開き、<span class="ui">アプリの新規追加</span> を押します</li>
-  <li><span class="ui">認証アプリ</span> を選んだまま、アプリ名 (例: <code>ハンズオン</code>、20 文字まで) を入れて <span class="ui">同意して利用する</span> を押します</li>
+  <li>左のメニューの <span class="ui">API</span> → <span class="ui">ClientApp</span> を開き、<span class="ui">アプリの新規追加</span> を押します
+    <figure class="shot"><img src="img/prepare-app-list.png" alt="ClientApp の一覧。左上の「アプリの新規追加」から作ります" loading="lazy"><figcaption>ClientApp の一覧。左上の「アプリの新規追加」から作ります</figcaption></figure></li>
+  <li><span class="ui">認証アプリ</span> を選んだまま、アプリ名 (例: <code>ハンズオン</code>、20 文字まで) を入れて <span class="ui">同意して利用する</span> を押します
+    <figure class="shot"><img src="img/prepare-app-new.png" alt="「認証アプリ」のまま名前を入れます" loading="lazy" style="max-width:440px"><figcaption>「認証アプリ」のまま名前を入れます</figcaption></figure></li>
   <li>できたアプリを開き、<span class="ui">OAuth Scopes</span> の <span class="ui">管理</span> を押します。<span class="ui">OAuth Scope の選択</span> で次の 3 つに印を付けて <span class="ui">保存</span> を押します
     <table>
       <tr><th>Scope</th><th>使うところ</th></tr>
@@ -34,10 +36,13 @@
       <tr><td><code>user.read</code></td><td>ミニアプリで回答した人がだれかを確かめる (2 本目)</td></tr>
       <tr><td><code>openid</code></td><td>ミニアプリのログイン (2 本目)</td></tr>
     </table>
+    <figure class="shot"><img src="img/prepare-scope.png" alt="bot・user.read・openid の 3 つに印を付けます" loading="lazy" style="max-width:650px"><figcaption>bot・user.read・openid の 3 つに印を付けます</figcaption></figure>
   </li>
-  <li><span class="ui">認証情報</span> の <span class="ui">Client ID</span> と <span class="ui">Client Secret</span> を控えます (<span class="ui">コピー</span> ボタンが使えます)</li>
+  <li><span class="ui">認証情報</span> の <span class="ui">Client ID</span> と <span class="ui">Client Secret</span> を控えます (<span class="ui">コピー</span> ボタンが使えます)
+    <figure class="shot"><img src="img/prepare-app-credentials.png" alt="認証情報 (値は伏せています)" loading="lazy"><figcaption>認証情報 (値は伏せています)</figcaption></figure></li>
   <li><span class="ui">Service Account認証</span> の <span class="ui">Service Account</span> を発行し、表示されたアカウント (<code>xxxxx.serviceaccount@…</code>) を控えます</li>
-  <li><span class="ui">Private Key</span> の <span class="ui">発行 / 再発行</span> を押し、ダウンロードされた <code>private_…key</code> ファイルを保管します。Private Key は 1 つだけが有効で、再発行すると前のものは使えなくなります</li>
+  <li><span class="ui">Private Key</span> の <span class="ui">発行 / 再発行</span> を押し、ダウンロードされた <code>private_…key</code> ファイルを保管します。Private Key は 1 つだけが有効で、再発行すると前のものは使えなくなります
+    <figure class="shot"><img src="img/prepare-service-account.png" alt="Service Account と Private Key。下の「WOFFアプリ」は ④ で使います (値は伏せています)" loading="lazy"><figcaption>Service Account と Private Key。下の「WOFFアプリ」は ④ で使います (値は伏せています)</figcaption></figure></li>
 </ol>
 <div class="box warn"><p>Client Secret と Private Key は秘密の値です。トークやメールに貼らないでください。</p></div>
 
@@ -46,7 +51,8 @@
   <li>Developer Console の左のメニューの <span class="ui">Bot</span> を開き、右の <span class="ui">登録</span> を押します</li>
   <li><span class="ui">Bot名</span> (例: <code>お知らせ Bot</code>) と <span class="ui">説明</span> を入れます。プロフィール画像も付けられます (640 × 640px がおすすめ)</li>
   <li><span class="ui">Callback URL</span> は Off のままで構いません (今回は Bot から送るだけで、受け取りはしません)</li>
-  <li><span class="ui">Botポリシー</span> の <span class="ui">複数人のトークルームに招待可</span> は <b>無効のまま</b> にします</li>
+  <li><span class="ui">Botポリシー</span> の <span class="ui">複数人のトークルームに招待可</span> は <b>無効のまま</b> にします
+    <figure class="shot"><img src="img/prepare-bot-form.png" alt="Bot の登録画面。「複数人のトークルームに招待可」は印を付けないままにします" loading="lazy"><figcaption>Bot の登録画面。「複数人のトークルームに招待可」は印を付けないままにします</figcaption></figure></li>
   <li><span class="ui">管理者</span> の <span class="ui">主担当</span> に自分を選び、<span class="ui">保存</span> を押します</li>
   <li>Bot の一覧に出る ID (数字) が <span class="ui">Bot ID</span> です。控えます</li>
 </ol>
@@ -56,9 +62,11 @@
 <p>Developer Console で登録しただけでは、会社のメンバーに Bot は届きません。管理者画面で会社に追加します。</p>
 <ol class="steps">
   <li><a href="https://admin.worksmobile.com/">管理者画面</a> の <span class="ui">サービス</span> → <span class="ui">Bot</span> を開きます</li>
-  <li>右上の <span class="ui">Bot追加</span> から ② の Bot を選んで追加します</li>
+  <li>右上の <span class="ui">Bot追加</span> から ② の Bot を選んで追加します
+    <figure class="shot"><img src="img/prepare-admin-bot-list.png" alt="管理者画面の Bot の一覧" loading="lazy"><figcaption>管理者画面の Bot の一覧</figcaption></figure></li>
   <li>一覧で追加した Bot の名前を押して <span class="ui">Bot詳細</span> を開き、<span class="ui">修正</span> を押します</li>
-  <li><span class="ui">使用権限</span> で <span class="ui">メンバー指定</span> を選び、<span class="ui">アドレス帳</span> から <b>受講する方だけ</b> を選んで <span class="ui">保存</span> を押します</li>
+  <li><span class="ui">使用権限</span> で <span class="ui">メンバー指定</span> を選び、<span class="ui">アドレス帳</span> から <b>受講する方だけ</b> を選んで <span class="ui">保存</span> を押します
+    <figure class="shot"><img src="img/prepare-admin-bot-permission.png" alt="使用権限を「メンバー指定」にして、アドレス帳から選びます" loading="lazy" style="max-width:400px"><figcaption>使用権限を「メンバー指定」にして、アドレス帳から選びます</figcaption></figure></li>
 </ol>
 <div class="box info"><p>使用権限を「すべて」にすると、試しているあいだも全員が使える Bot になります。試すうちは受講する方だけにして、本番で使うときに広げてください。</p></div>
 
@@ -69,7 +77,8 @@
   <li><span class="ui">WOFF 名</span> (例: <code>アルコールチェック</code>、20 文字まで) を入れます</li>
   <li><span class="ui">Endpoint URL</span> に仮の URL として次を入れます<br>
     <code>https://iwaohig.github.io/lineworks-gas-woff-handson/woff/alcohol/</code></li>
-  <li><span class="ui">サイズ</span> は <span class="ui">Full</span> のまま、<span class="ui">Scan QR</span> と <span class="ui">WOFF URLリダイレクト検証</span> はオフのままにして <span class="ui">保存</span> を押します</li>
+  <li><span class="ui">サイズ</span> は <span class="ui">Full</span> のまま、<span class="ui">Scan QR</span> と <span class="ui">WOFF URLリダイレクト検証</span> はオフのままにして <span class="ui">保存</span> を押します
+    <figure class="shot"><img src="img/prepare-woff-new.png" alt="WOFF の登録画面" loading="lazy" style="max-width:600px"><figcaption>WOFF の登録画面</figcaption></figure></li>
   <li><span class="ui">WOFF List</span> に出る WOFF 名の下の英数字が <span class="ui">WOFF ID</span> です。控えます</li>
 </ol>
 
