@@ -90,22 +90,61 @@ function remindUnanswered() {
   const rec = recordSheet_();
   const answered = rec.getLastRow() > 1
     ? rec.getRange(2, 1, rec.getLastRow() - 1, 5).getDisplayValues()
-        .filter(r => r[0] === today && r[4] === '運転前').map(r => r[2])
+        .filter(r => r[0] === today && r[4] === '運転前').map(r => String(r[2]).toLowerCase())
     : [];
 
   const mem = memberSheet_();
   const members = mem.getLastRow() > 1 ? mem.getRange(2, 1, mem.getLastRow() - 1, 3).getValues() : [];
-  const targets = members.filter(m => m[0] && m[2] !== true && answered.indexOf(String(m[0])) < 0);
 
-  targets.forEach(m => {
-    lwSendToUser_(String(m[0]), {
-      type: 'link',
-      contentText: (m[1] ? m[1] + ' さん\n' : '') + '今日のアルコールチェック (運転前) がまだです。',
-      linkText: 'アルコールチェックを開く',
-      link: 'https://woff.worksmobile.com/woff/' + woffId,
-    });
+  // 記録には LINE WORKS の内部の ID (英数字とハイフン) が入る。名簿はログイン ID でもよいので、
+  // 内部の ID に置き換えてから、回答済みかどうかを比べる。
+  let sent = 0, skipped = 0, off = 0;
+  const failed = [];
+  members.forEach(m => {
+    const id = String(m[0] || '').trim();
+    if (!id) return;
+    if (m[2] === true) { off++; return; }
+    try {
+      if (answered.indexOf(lwUserId_(id)) >= 0) { skipped++; return; }
+      lwSendToUser_(id, {
+        type: 'link',
+        contentText: (m[1] ? m[1] + ' さん\n' : '') + '今日のアルコールチェック (運転前) がまだです。',
+        linkText: 'アルコールチェックを開く',
+        link: 'https://woff.worksmobile.com/woff/' + woffId,
+      });
+      sent++;
+    } catch (err) {
+      failed.push(id);
+      Logger.log(id + ': ' + (err.message || err));
+    }
   });
-  Logger.log('お知らせを送った人: ' + targets.length + ' 人 (回答済み ' + answered.length + ' 人)');
+
+  const msg = 'お知らせを送った人: ' + sent + ' 人 / 回答済み: ' + skipped + ' 人 / 休み: ' + off + ' 人' +
+    (failed.length ? ' / 送れなかった人: ' + failed.join(', ') + ' (ID を確かめてください)' : '');
+  Logger.log(msg);
+  toast_(msg);
+}
+
+/** ログイン ID を LINE WORKS の内部の ID に置き換える (6 時間覚えておく)。内部の ID ならそのまま返す。 */
+function lwUserId_(id) {
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return id.toLowerCase();
+  const cache = CacheService.getScriptCache();
+  const key = 'lw_uid_' + Utilities.base64EncodeWebSafe(id.toLowerCase());
+  const hit = cache.get(key);
+  if (hit) return hit;
+  const res = UrlFetchApp.fetch(LW_API_BASE + '/users/' + encodeURIComponent(id), {
+    headers: { Authorization: 'Bearer ' + lwGetAccessToken_('user.read') },
+    muteHttpExceptions: true,
+  });
+  if (res.getResponseCode() !== 200) throw new Error('メンバーが見つかりません (' + res.getResponseCode() + ')');
+  const uid = String(JSON.parse(res.getContentText()).userId).toLowerCase();
+  cache.put(key, uid, 6 * 3600);
+  return uid;
+}
+
+/** スプレッドシートの右下に知らせる (メニューから動かしたとき用。トリガーのときは何も起きない)。 */
+function toast_(msg) {
+  try { SpreadsheetApp.getActiveSpreadsheet().toast(msg, 'LINE WORKS', 10); } catch (e) { /* 画面がないとき */ }
 }
 
 /** 検知「あり」のとき、通知先 (LW_TO_USER_ID、管理者を想定) に知らせる。 */
